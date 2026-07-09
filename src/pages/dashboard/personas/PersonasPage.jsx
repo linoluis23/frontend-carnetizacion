@@ -204,7 +204,9 @@ export function PersonasPage() {
     setFormData({
       cod_dep: '', cod_prov: '', cod_reg: '', cod_com: '', cod_socio: '',
       nombres: '', primer_apellido: '', segundo_apellido: '',
-      tipo_socio: Object.keys(tiposSocio)[0] || 'TIT',
+      //tipo_socio: Object.keys(tiposSocio)[0] || 'TIT',
+      tipo_socio: tiposSocio.hasOwnProperty('TIT') ? 'TIT' : Object.keys(tiposSocio)[0] || 'TIT',
+
       tipo_documento: Object.keys(tiposDocumento)[0] || 'CI',
       documento_identidad: '', cod_complementario: '',
       lugar_nacimiento: '', fecha_nacimiento: '', estado_civil: '',
@@ -260,14 +262,17 @@ export function PersonasPage() {
       cargarPersonas();
       setModalForm(null);
     } catch (error) {
-      let mensaje = 'Error al guardar persona';
-      if (error.response?.data?.errores) {
-        mensaje = error.response.data.errores.map(e => `${e.path}: ${e.msg}`).join('\n');
-      } else if (error.response?.data?.mensaje) {
-        mensaje = error.response.data.mensaje;
-      }
-      setToast({ mensaje, tipo: 'error' });
-    }
+  let mensaje = 'Error al guardar persona';
+  if (error.response?.data?.errores) {
+    // Errores de validación campo por campo
+    mensaje = error.response.data.errores.map(e => `${e.path}: ${e.msg}`).join('\n');
+  } else if (error.response?.data?.mensaje) {
+    mensaje = error.response.data.mensaje;
+  } else if (error.message) {
+    mensaje = error.message;
+  }
+  setToast({ mensaje, tipo: 'error' });
+}
   };
 
   // ======================== ACCIONES DE ESTADO ========================

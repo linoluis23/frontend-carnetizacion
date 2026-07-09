@@ -39,18 +39,20 @@ export function ComunidadFormModal({
               ))}
             </select>
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Código Comunidad</label>
-            <input type="number" required value={formData.cod_com} onChange={(e) => onFieldChange('cod_com', parseInt(e.target.value))} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" />
-          </div>
-          <div>
+           <div>
             <label className="block text-sm font-medium text-gray-700">Nombre Comunidad</label>
             <input type="text" required maxLength={150} value={formData.descripcion} onChange={(e) => onFieldChange('descripcion', e.target.value.toUpperCase())} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" />
           </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700">Descripción Corta</label>
-            <input type="text" maxLength={50} value={formData.descripcion_corta} onChange={(e) => onFieldChange('descripcion_corta', e.target.value.toUpperCase())} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" />
-          </div>
+          <div className="md:col-span-2">
+  <label className="block text-sm font-medium text-gray-700">Descripción Larga</label>
+  <textarea
+    maxLength={250}
+    rows={3} // Define la altura inicial (3 líneas)
+    value={formData.descripcion_corta}
+    onChange={(e) => onFieldChange('descripcion_corta', e.target.value.toUpperCase())}
+    className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 resize-none" // 'resize-none' evita que el usuario lo deforme, opcional
+  />
+</div>
         </div>
         <div className="flex justify-end space-x-2 pt-2 border-t">
           <button type="button" onClick={onClose} className="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
