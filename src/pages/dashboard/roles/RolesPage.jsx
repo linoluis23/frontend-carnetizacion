@@ -6,6 +6,8 @@ import { RolesTable } from './RolesTable';
 import { RoleFormModal } from './RoleFormModal';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
 import { Toast } from '../../../components/ui/Toast';
+import { AsignarPermisosModal } from './AsignarPermisosModal'; // <-- NUEVO
+
 
 export function RolesPage() {
   const [roles, setRoles] = useState([]);
@@ -16,6 +18,9 @@ export function RolesPage() {
   const [formData, setFormData] = useState({ nombre: '', descripcion: '' });
   const [modalAccion, setModalAccion] = useState(null); // { tipo: 'activar'|'inactivar', rol }
   const [toast, setToast] = useState(null);
+
+    const [rolSeleccionado, setRolSeleccionado] = useState(null);
+  const [showPermisosModal, setShowPermisosModal] = useState(false);
 
   const cargarRoles = useCallback(async () => {
     setLoading(true);
@@ -51,6 +56,10 @@ export function RolesPage() {
     setFormData({ nombre: '', descripcion: '' });
     setModalForm({ tipo: 'crear' });
   };
+  const handleGestionarPermisos = (rol) => {
+  setRolSeleccionado(rol);
+  setShowPermisosModal(true);
+};
 
   const handleEditar = (rol) => {
     setFormData({ nombre: rol.nombre, descripcion: rol.descripcion || '' });
@@ -109,6 +118,7 @@ export function RolesPage() {
         estadosRol={estadosRol}
         onEditar={handleEditar}
         onAccion={(tipo, rol) => setModalAccion({ tipo, rol })}
+        onGestionarPermisos={handleGestionarPermisos}
       />
 
       <RoleFormModal
@@ -126,6 +136,17 @@ export function RolesPage() {
         title={modalAccion?.tipo === 'activar' ? 'Confirmar activación' : 'Confirmar inactivación'}
         message={modalAccion?.tipo === 'activar' ? '¿Está seguro de activar este rol?' : '¿Está seguro de inactivar este rol?'}
       />
+
+       <AsignarPermisosModal
+  isOpen={showPermisosModal}
+  onClose={() => {
+    setShowPermisosModal(false);
+    setRolSeleccionado(null);
+  }}
+  rolId={rolSeleccionado?.id}
+  rolNombre={rolSeleccionado?.nombre}
+  onToast={setToast} // <-- PASAR setToast
+/>
 
       {toast && <Toast message={toast.mensaje} type={toast.tipo} onClose={() => setToast(null)} />}
     </div>

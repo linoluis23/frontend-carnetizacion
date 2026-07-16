@@ -28,6 +28,7 @@ export function PersonasPage() {
   const [tiposSocio, setTiposSocio] = useState({});
   const [tiposDocumento, setTiposDocumento] = useState({});
   const [generos, setGeneros] = useState({});
+  const [estadosCivil, setEstadosCivil] = useState({});
 
   // Datos principales
   const [personas, setPersonas] = useState([]);
@@ -76,13 +77,17 @@ export function PersonasPage() {
   useEffect(() => {
     const cargar = async () => {
       try {
-        const [provRes, estRes, tipoSocRes, tipoDocRes, genRes] = await Promise.all([
+        const [provRes, estRes, tipoSocRes, tipoDocRes, genRes, estCivRes] = await Promise.all([
           provinciaService.listar(),
           parametroService.obtenerPorGrupo('ESTADO'),
           parametroService.obtenerPorGrupo('TIPO_SOCIO'),
           parametroService.obtenerPorGrupo('TIPO_DOCUMENTO'),
           parametroService.obtenerPorGrupo('GENERO'),
+          parametroService.obtenerPorGrupo('ESTADO_CIVIL'),   // ← nuevo
+
         ]);
+        setEstadosCivil(estCivRes.data.datos || {});
+
         setProvinciasFiltro(provRes.data.datos || []);
         setEstados(estRes.data.datos || {});
         setTiposSocio(tipoSocRes.data.datos || {});
@@ -433,6 +438,7 @@ export function PersonasPage() {
         tiposSocio={tiposSocio}
         tiposDocumento={tiposDocumento}
         generos={generos}
+        estadosCivil={estadosCivil}
         departamentos={departamentos}
         provinciasForm={provinciasForm}
         regionalesForm={regionalesForm}

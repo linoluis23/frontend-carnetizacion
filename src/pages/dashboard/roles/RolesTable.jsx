@@ -1,6 +1,6 @@
 import { RoleActions } from './RoleActions';
 
-export function RolesTable({ roles, loading, estadosRol, onEditar, onAccion }) {
+export function RolesTable({ roles, loading, estadosRol, onEditar, onAccion, onGestionarPermisos }) {
   return (
     <div className="bg-white rounded-lg shadow overflow-x-auto">
       <table className="min-w-full divide-y divide-gray-200">
@@ -22,7 +22,6 @@ export function RolesTable({ roles, loading, estadosRol, onEditar, onAccion }) {
             roles.map((rol, index) => (
               <tr key={rol.id} className="hover:bg-gray-50">
                 <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">{index + 1}</td>
-
                 <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">{rol.nombre}</td>
                 <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-600">{rol.descripcion || '-'}</td>
                 <td className="px-4 py-3 whitespace-nowrap">
@@ -33,7 +32,12 @@ export function RolesTable({ roles, loading, estadosRol, onEditar, onAccion }) {
                   </span>
                 </td>
                 <td className="px-4 py-3 whitespace-nowrap text-sm">
-                  <RoleActions rol={rol} onEditar={onEditar} onAccion={onAccion} />
+                  <RoleActions
+                    rol={rol}
+                    onEditar={onEditar}
+                    onAccion={onAccion}
+                    onGestionarPermisos={onGestionarPermisos} // <-- NUEVO
+                  />
                 </td>
               </tr>
             ))

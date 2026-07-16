@@ -67,6 +67,19 @@ export function DashboardLayout() {
       ),
       label: 'Roles', show: tienePermiso('roles')
     },
+
+
+{
+      to: '/dashboard/permisos',
+      icon: (
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      ),
+      label: 'Permisos',
+      show: tienePermiso('permisos.listar')
+    },
+
     {
       to: '/dashboard/comunidades',
       icon: (
@@ -120,6 +133,9 @@ export function DashboardLayout() {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
     </svg>), show: tienePermiso('solicitudes:ver') 
   }
+
+
+
   ].filter(item => item.show);
 
   return (

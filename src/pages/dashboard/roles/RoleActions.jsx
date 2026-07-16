@@ -1,9 +1,26 @@
-export function RoleActions({ rol, onEditar, onAccion }) {
+import { usePermisos } from '../../../hooks/usePermisos';
+
+export function RoleActions({ rol, onEditar, onAccion, onGestionarPermisos }) {
+  const { tienePermiso } = usePermisos();
   const baseClass = "p-1.5 rounded-full transition-all duration-200 hover:shadow-md hover:scale-110 focus:outline-none";
   const iconClass = "w-4 h-4";
 
   return (
     <div className="flex items-center space-x-1">
+      {/* Botón Gestionar Permisos */}
+      {tienePermiso('roles.editar') && (
+        <button
+          onClick={() => onGestionarPermisos(rol)}
+          title="Gestionar permisos"
+          className={`${baseClass} hover:bg-purple-100`}
+        >
+          <svg className={`${iconClass} text-purple-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </button>
+      )}
+
+      {/* Botón Activar/Inactivar */}
       {rol.estado_rol === 'ACT' ? (
         <button
           onClick={() => onAccion('inactivar', rol)}
@@ -25,6 +42,8 @@ export function RoleActions({ rol, onEditar, onAccion }) {
           </svg>
         </button>
       )}
+
+      {/* Botón Editar */}
       <button
         onClick={() => onEditar(rol)}
         title="Editar rol"

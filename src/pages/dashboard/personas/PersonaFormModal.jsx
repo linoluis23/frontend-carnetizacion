@@ -8,6 +8,7 @@ export function PersonaFormModal({
   tiposSocio,
   tiposDocumento,
   generos,
+    estadosCivil, 
   departamentos,
   provinciasForm,
   regionalesForm,
@@ -270,11 +271,9 @@ export function PersonaFormModal({
     className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3"
   >
     <option value="">Seleccionar</option>
-    <option value="Soltero">SOLTERO(A)</option>
-    <option value="Casado">CASADO(A)</option>
-    <option value="Casado">VIUDO(A)</option>
-    <option value="Casado">DIVORCIADO(A)</option>
-    {/* Puedes añadir más opciones aquí si es necesario */}
+    {Object.entries(estadosCivil || {}).map(([codigo, desc]) => (
+      <option key={codigo} value={codigo}>{desc}</option>
+    ))}
   </select>
 </div>
 
@@ -311,11 +310,12 @@ export function PersonaFormModal({
 
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-gray-700">Dirección Domicilio</label>
-            <input
+            <textarea
               value={formData?.direccion_domicilio || ''}
               onChange={(e) => onFieldChange('direccion_domicilio', e.target.value.toUpperCase())}
               className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3"
             />
+            
           </div>
         </div>
 

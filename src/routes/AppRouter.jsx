@@ -25,6 +25,7 @@ import { ProtectedRoute } from './ProtectedRoute';
 import { ProgramacionesPage } from '../pages/dashboard/programaciones/ProgramacionesPage';
 import { PerfilAutoridadPage } from '../pages/dashboard/PerfilAutoridad/PerfilAutoridadPage';
 import { SolicitudesPage } from '../pages/dashboard/solicitudes/SolicitudesPage';
+import { PermisosPage } from '../pages/dashboard/permisos/PermisosPage';
 
 
 export function AppRouter() {
@@ -50,7 +51,7 @@ export function AppRouter() {
           <Route path="autoridades" element={<AutoridadesPage />} />
           <Route path="programaciones" element={<ProgramacionesPage />} />
           <Route path="solicitudes" element={<SolicitudesPage />} />
-
+          <Route path="permisos" element={<PermisosPage />} />
 
         </Route>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />

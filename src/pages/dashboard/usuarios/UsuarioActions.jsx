@@ -42,7 +42,7 @@ export function UsuarioActions({ usuario, onAction, onEditar, onActivarRol, onDe
       hoverColor: 'hover:bg-red-100',
     },
     {
-      show: tienePermiso('usuarios:resetear contraseña'),
+      show: tienePermiso('usuarios:reset_password'),
       title: 'Resetear contraseña',
       onClick: () => onAction('resetPassword', usuario),
       icon: (

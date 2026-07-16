@@ -275,7 +275,7 @@ export function AutoridadFormModal({
           {/* Glosa */}
           <div className="md:col-span-2">
             <label className="block text-sm font-medium text-gray-700">Glosa (motivo)</label>
-            <input type="text" maxLength={255} value={formData.glosa}
+            <textarea type="text" maxLength={255} value={formData.glosa}
               onChange={e => setFormData(prev => ({ ...prev, glosa: e.target.value }))}
               className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3" />
           </div>

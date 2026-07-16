@@ -27,7 +27,7 @@ export function UsuarioFormModal({ modalAccion, formData, fotoPreviewUrl, onClos
             <input
               required
               value={formData?.nombres || ''}
-              onChange={e => onFieldChange('nombres', e.target.value)}
+              onChange={e => onFieldChange('nombres', e.target.value.toUpperCase())}
               className="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3 border"
             />
           </div>
@@ -36,7 +36,7 @@ export function UsuarioFormModal({ modalAccion, formData, fotoPreviewUrl, onClos
             <input
               required
               value={formData?.primer_apellido || ''}
-              onChange={e => onFieldChange('primer_apellido', e.target.value)}
+              onChange={e => onFieldChange('primer_apellido', e.target.value.toUpperCase())}
               className="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3 border"
             />
           </div>
@@ -44,7 +44,7 @@ export function UsuarioFormModal({ modalAccion, formData, fotoPreviewUrl, onClos
             <label className="block text-sm font-medium text-gray-700">Segundo Apellido</label>
             <input
               value={formData?.segundo_apellido || ''}
-              onChange={e => onFieldChange('segundo_apellido', e.target.value)}
+              onChange={e => onFieldChange('segundo_apellido', e.target.value.toUpperCase())}
               className="mt-1 block w-full border-gray-300 rounded-md shadow-sm py-2 px-3 border"
             />
           </div>
