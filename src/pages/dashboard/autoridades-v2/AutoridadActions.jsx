@@ -1,10 +1,13 @@
-export function AutoridadActions({ autoridad, onEditar, onAccion, onGenerarCertificado }) {
+export function AutoridadActions({ autoridad, onEditar, onAccion, onGenerarCertificado, onDescargarCertificado, onImportarCertificado , onRevocarCertificado  }) {
   const baseClass = "p-1.5 rounded-full transition-all duration-200 hover:shadow-md hover:scale-110 focus:outline-none";
   const iconClass = "w-4 h-4";
   const isEli = autoridad.estado === 'ELI';
+  const tieneCertificado = autoridad.tiene_certificado || false;
 
   return (
     <div className="flex items-center space-x-1">
+     
+
       {!isEli && autoridad.estado !== 'ACT' && (
         <button onClick={() => onAccion('activar', autoridad)} title="Activar" className={`${baseClass} hover:bg-green-100`}>
           <svg className={`${iconClass} text-green-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -40,15 +43,53 @@ export function AutoridadActions({ autoridad, onEditar, onAccion, onGenerarCerti
           </svg>
         </button>
       )}
+      {!isEli && !tieneCertificado && onGenerarCertificado && (
+        <button
+          onClick={() => onGenerarCertificado(autoridad)}
+          title="Generar certificado"
+          className={`${baseClass} hover:bg-purple-100`}
+        >
+          <svg className={`${iconClass} text-purple-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+        </button>
+      )}
 
- {!isEli && onGenerarCertificado && (
-  <button onClick={() => onGenerarCertificado(autoridad)} title="Generar certificado digital" className={`${baseClass} hover:bg-purple-100`}>
-    <svg className={`${iconClass} text-purple-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-    </svg>
-  </button>
-)}
+         {!isEli && tieneCertificado && onDescargarCertificado && (
+        <button
+          onClick={() => onDescargarCertificado(autoridad)}
+          title="Descargar certificado (.p12)"
+          className={`${baseClass} hover:bg-amber-100`}
+        >
+          <svg className={`${iconClass} text-amber-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      )}
 
+        {/* Botón Revocar (solo si tiene certificado) */}
+       {!isEli && tieneCertificado && onRevocarCertificado && (
+        <button
+          onClick={() => onRevocarCertificado(autoridad)}
+          title="Revocar certificado"
+          className={`${baseClass} hover:bg-red-100`}
+        >
+          <svg className={`${iconClass} text-red-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+          </svg>
+        </button>
+      )}
+  {!isEli && !autoridad.tiene_certificado && onImportarCertificado && (
+        <button
+          onClick={() => onImportarCertificado(autoridad)}
+          title="Importar certificado (cargar archivo PEM)"
+          className={`${baseClass} hover:bg-amber-100`}
+        >
+          <svg className={`${iconClass} text-amber-600`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+        </button>
+      )}
     </div>
   );
 }

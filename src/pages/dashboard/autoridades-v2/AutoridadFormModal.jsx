@@ -14,10 +14,14 @@ export function AutoridadFormModal({
   busquedaPersona,
   setBusquedaPersona,
   modoEdicion,
-  departamentos,
-  provinciasForm,
-  regionalesForm,
-  comunidadesForm,
+  //departamentos,
+  //provinciasForm,
+  //regionalesForm,
+  //comunidadesForm,
+    departamentos = [],
+  provinciasForm = [],
+  regionalesForm = [],
+  comunidadesForm = [],
 }) {
   const selectedCargo = cargos.find(c => c.id === formData.cargo_id);
   const nivel = selectedCargo?.nivel;

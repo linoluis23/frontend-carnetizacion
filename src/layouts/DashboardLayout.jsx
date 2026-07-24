@@ -234,6 +234,17 @@ export function DashboardLayout() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
+
+             <button
+              onClick={() => navigate('/dashboard')}
+              className="text-red-600 hover:text-red-900"
+              title="Ir al Dashboard"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </button>
+
             {/* Botón de menú móvil (solo visible cuando el sidebar está colapsado y en móvil) */}
             <button
               className="lg:hidden text-gray-600 hover:text-gray-900"
@@ -245,18 +256,21 @@ export function DashboardLayout() {
             </button>
                {/* muestar usuario nombre cabecera */}
             <span className="text-sm text-gray-600 hidden sm:block">
-              {usuario?.nombres} {usuario?.primer_apellido}
+              {usuario?.nombres} {usuario?.primer_apellido} {usuario?.segundo_apellido}
             </span>
-
-            <span className="text-right text-sm text-gray-500">
-              {fechaHora.toLocaleString('es-BO', { 
-              timeZone: 'America/La_Paz',
-              day: '2-digit', month: 'long', year: 'numeric',
-              hour: '2-digit', minute: '2-digit'
-              })}
-    </span>
+             </div>
+                <span className="text-sm text-blue-9500 ml-auto whitespace-nowrap">
+    {fechaHora.toLocaleString('es-BO', {
+      timeZone: 'America/La_Paz',
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })}
+  </span>
             
-          </div>
+         
 
            {/* Botón de menú móvil (solo visible cuando el sidebar está colapsado y en móvil) */}
         </header>

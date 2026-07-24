@@ -19,7 +19,8 @@ export function ComunidadesPage() {
   const [provinciasFiltro, setProvinciasFiltro] = useState([]);
   const [regionalesFiltro, setRegionalesFiltro] = useState([]);
   const [estados, setEstados] = useState({});
-
+const [error, setError] = useState(null);
+const [toast, setToast] = useState(null);
   // Comunidades y filtros
   const [comunidades, setComunidades] = useState([]);
   const [filtro, setFiltro] = useState({ cod_prov: '', cod_reg: '', estado: '' });
@@ -32,7 +33,7 @@ export function ComunidadesPage() {
   });
 
   const [modalAccion, setModalAccion] = useState(null);
-  const [toast, setToast] = useState(null);
+  //const [toast, setToast] = useState(null);
 
   // Paginación y ordenamiento
   const [paginaActual, setPaginaActual] = useState(1);
@@ -191,7 +192,7 @@ export function ComunidadesPage() {
       setToast({ mensaje: 'Error al preparar edición.', tipo: 'error' });
     }
   };
-
+/*
   const handleSubmitForm = async (e) => {
     e.preventDefault();
     try {
@@ -201,6 +202,8 @@ export function ComunidadesPage() {
         descripcion: formData.descripcion,
         descripcion_corta: formData.descripcion_corta,
       };
+        console.log('📤 Enviando datos:', data);
+
       if (modalForm.tipo === 'crear') {
         await comunidadService.crear(payload);
         setToast({ mensaje: 'Comunidad creada exitosamente.', tipo: 'success' });
@@ -211,9 +214,83 @@ export function ComunidadesPage() {
       cargarComunidades();
       setModalForm(null);
     } catch (error) {
+          console.error('❌ Error:', error.response?.data);
+  console.error('❌ Error completo:', error);
+  console.error('❌ Response:', error.response);
+  console.error('❌ Data:', error.response?.data);
       setToast({ mensaje: error.response?.data?.mensaje || 'Error al guardar', tipo: 'error' });
     }
   };
+*/
+
+const handleSubmitForm = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  setError(null);
+
+  const codReg = parseInt(formData.cod_reg, 10);
+  const descripcion = formData.descripcion?.trim();
+  const descripcionCorta = formData.descripcion_corta?.trim();
+
+  if (!codReg || isNaN(codReg)) {
+    setToast({ mensaje: 'Debe seleccionar una regional válida.', tipo: 'error' });
+    setLoading(false);
+    return;
+  }
+
+  if (!descripcion) {
+    setToast({ mensaje: 'El campo "Nombre Comunidad" es obligatorio.', tipo: 'error' });
+    setLoading(false);
+    return;
+  }
+
+  const payload = {
+    cod_reg: codReg,
+    descripcion: descripcion,
+  };
+
+  if (descripcionCorta) {
+    payload.descripcion_corta = descripcionCorta;
+  }
+
+  try {
+    let response;
+
+    // ✅ Aquí está la clave: distinguir entre creación y edición
+    if (modalForm?.tipo === 'editar') {
+      response = await comunidadService.actualizar(modalForm.comunidad.id, payload);
+    } else {
+      response = await comunidadService.crear(payload);
+    }
+
+    const data = response.data;
+
+    if (data?.exito) {
+      setToast({
+        mensaje: modalForm?.tipo === 'editar'
+          ? 'Comunidad actualizada exitosamente.'
+          : 'Comunidad creada exitosamente.',
+        tipo: 'success',
+      });
+      setModalForm(null); // ✅ Cerrar modal
+      cargarComunidades(); // Recargar lista
+    } else {
+      setToast({ mensaje: data?.mensaje || 'Error al guardar', tipo: 'error' });
+    }
+  } catch (error) {
+    const mensajeError =
+      error.response?.data?.mensaje ||
+      error.response?.data?.errores?.[0]?.msg ||
+      error.message ||
+      'Error al guardar la comunidad';
+    setToast({ mensaje: mensajeError, tipo: 'error' });
+    setError(mensajeError);
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   // ======================== ACCIONES DE ESTADO ========================
   const ejecutarAccion = async () => {

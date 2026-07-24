@@ -13,6 +13,8 @@ import { PersonaCargaMasivaModal } from './PersonaCargaMasivaModal';
 import { PersonaHistorialModal } from './PersonaHistorialModal';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
 import { Toast } from '../../../components/ui/Toast';
+import { Paginador } from '../../../components/ui/Paginador';
+
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
@@ -412,26 +414,7 @@ export function PersonasPage() {
         onVerHistorial={handleVerHistorial}
       />
 
-      {/* Paginación */}
-      <div className="bg-white rounded-lg shadow p-4 flex flex-col sm:flex-row justify-between items-center">
-        <div className="flex items-center space-x-2 mb-2 sm:mb-0">
-          <span className="text-sm text-gray-600">Mostrar</span>
-          <select value={registrosPorPagina} onChange={handleRegistrosPorPaginaChange} className="border border-gray-300 rounded-md shadow-sm py-1 px-2 text-sm">
-            <option value={5}>5</option>
-            <option value={10}>10</option>
-            <option value="todos">Todos</option>
-          </select>
-          <span className="text-sm text-gray-600">registros</span>
-        </div>
-        <div className="flex items-center space-x-1">
-          <button onClick={() => handlePaginaChange(paginaActual - 1)} disabled={paginaActual === 1} className="px-3 py-1 border border-gray-300 rounded-md text-sm disabled:opacity-50">Anterior</button>
-          {registrosPorPagina !== 'todos' && Array.from({ length: totalPaginas }, (_, i) => i + 1).map(p => (
-            <button key={p} onClick={() => handlePaginaChange(p)} className={`px-3 py-1 border rounded-md text-sm ${p === paginaActual ? 'bg-emerald-600 text-white' : 'border-gray-300 hover:bg-gray-100'}`}>{p}</button>
-          ))}
-          <button onClick={() => handlePaginaChange(paginaActual + 1)} disabled={paginaActual === totalPaginas || registrosPorPagina === 'todos'} className="px-3 py-1 border border-gray-300 rounded-md text-sm disabled:opacity-50">Siguiente</button>
-        </div>
-      </div>
-
+   
       <PersonaFormModal
         modalForm={modalForm}
         formData={formData}
@@ -474,6 +457,15 @@ export function PersonasPage() {
         title={modalAccion?.tipo === 'activar' ? 'Confirmar activación' : 'Confirmar eliminación'}
         message={modalAccion?.tipo === 'activar' ? '¿Está seguro de activar esta persona?' : '¿Está seguro de eliminar (inactivar) esta persona?'}
       />
+
+
+      <Paginador
+  paginaActual={paginaActual}
+  totalPaginas={totalPaginas}
+  registrosPorPagina={registrosPorPagina}
+  onPaginaChange={handlePaginaChange}
+  onRegistrosPorPaginaChange={handleRegistrosPorPaginaChange}
+/>
 
       {toast && <Toast message={toast.mensaje} type={toast.tipo} onClose={() => setToast(null)} />}
     </div>
